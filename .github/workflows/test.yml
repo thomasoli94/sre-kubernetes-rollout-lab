@@ -1,0 +1,16 @@
+name: SRE smoke checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Bash syntax and mocked kubectl scenarios
+        run: |
+          bash -n scripts/drill.sh
+          bash tests/smoke.sh
